@@ -12,7 +12,7 @@ export const imageUpload = async(imageData) =>{
     formData.append("image",imageData);
 
 
-    const res = await axiosPublic.post(`https://api.imgbb.com/1/upload?expiration=600&key=${import.meta.env.VITE_IMGBB_API_KEY}`,formData)
+    const res = await axiosPublic.post(`https://api.imgbb.com/1/upload?key=${import.meta.env.VITE_IMGBB_API_KEY}`,formData)
 
 
 const image_Url = res.data.data.display_url;

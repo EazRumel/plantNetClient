@@ -2,6 +2,7 @@ import { Fragment, useEffect, useState } from "react";
 import useAuth from "../hooks/useAuth";
 import { Dialog, DialogPanel, DialogTitle, Transition, TransitionChild } from "@headlessui/react";
 import { Minus, Plus } from "lucide-react";
+import userAxiosSecure from "../hooks/userAxiosSecure";
 
 const SetAddToCart = ({
   isOpen,
@@ -10,6 +11,14 @@ const SetAddToCart = ({
   plant,
 }) => {
   const { user } = useAuth();
+  const axiosSecure = userAxiosSecure();
+
+  try{
+     const result = axiosSecure.post("/carts")
+  }
+  catch(error){
+    console.log(error.message);
+  }
 
   const {
     name,
@@ -160,7 +169,7 @@ const SetAddToCart = ({
                       </p>
 
                       <p className="mt-2 font-bold text-green-800">
-                        ৳{unitPrice.toLocaleString("en-BD")}
+                        ${unitPrice}
                         <span className="text-xs font-normal text-gray-500">
                           {" "}/ plant
                         </span>
@@ -287,10 +296,10 @@ const SetAddToCart = ({
                       </span>
 
                       <span className="text-2xl font-extrabold text-green-800">
-                        ৳{(
+                        ${(
                           unitPrice *
                           (Number(totalQuantity) || 0)
-                        ).toLocaleString("en-BD")}
+                        )}
                       </span>
                     </div>
                   </div>
