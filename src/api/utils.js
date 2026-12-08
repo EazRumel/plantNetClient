@@ -5,7 +5,6 @@ import useAxiosPublic from "../hooks/useAxiosPublic";
 
 export const imageUpload = async(imageData) =>{
 
-
   const axiosPublic = useAxiosPublic();
 
     const formData = new FormData();

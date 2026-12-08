@@ -3,6 +3,7 @@ import useAuth from "../hooks/useAuth";
 import { Dialog, DialogPanel, DialogTitle, Transition, TransitionChild } from "@headlessui/react";
 import { Minus, Plus } from "lucide-react";
 import userAxiosSecure from "../hooks/userAxiosSecure";
+import { notyf } from "../api/utils";
 
 const SetAddToCart = ({
   isOpen,
@@ -13,12 +14,6 @@ const SetAddToCart = ({
   const { user } = useAuth();
   const axiosSecure = userAxiosSecure();
 
-  try{
-     const result = axiosSecure.post("/carts")
-  }
-  catch(error){
-    console.log(error.message);
-  }
 
   const {
     name,
@@ -82,11 +77,47 @@ const SetAddToCart = ({
     );
   };
 
+
+
+
   // Prevent invalid quantity when submitting
   const validQuantity =
     Number.isInteger(totalQuantity) &&
     totalQuantity >= 1 &&
     totalQuantity <= stock;
+
+
+
+const handleAddToCart = async () => {
+  const cartItem = {
+    cartId: _id,
+    name,
+    category,
+    image,
+    price: unitPrice,
+    quantity: Number(totalQuantity),
+    email: user?.email,
+    address: purchaseInfo.address,
+  };
+
+  try {
+    const result = await axiosSecure.post("/carts", cartItem);
+
+    if (result.data.acknowledged === true) {
+      notyf.success("Plant added to cart successfully!");
+
+      closeModal();
+
+      navigate("/cart");
+    }
+  } catch (error) {
+    console.log("Status:", error.response?.status);
+    console.log("Server message:", error.response?.data);
+
+    notyf.error("Failed to add plant to cart!");
+  }
+};
+
 
   return (
     <Transition appear show={isOpen} as={Fragment}>
@@ -279,7 +310,7 @@ const SetAddToCart = ({
                     <div className="flex items-center justify-between text-sm text-gray-600">
                       <span>Price per plant</span>
                       <span>
-                        ${unitPrice.toLocaleString("en-BD")}
+                        ${unitPrice}
                       </span>
                     </div>
 
@@ -305,30 +336,17 @@ const SetAddToCart = ({
                   </div>
 
                   {/* Add to cart action */}
-                  <button
-                    type="button"
-                    disabled={!validQuantity || stock === 0}
-                    onClick={() => {
-                      const cartItem = {
-                        cartId: _id,
-                        name,
-                        category,
-                        image,
-                        price: unitPrice,
-                        quantity: totalQuantity,
-                        email: user?.email,
-                        address: purchaseInfo.address,
-                      };
+                  
+<button
+  type="button"
+  disabled={!validQuantity || stock === 0}
+  onClick={handleAddToCart}
+  className="w-full rounded-xl bg-green-700 px-5 py-3.5 font-semibold text-white transition hover:bg-green-800 disabled:cursor-not-allowed disabled:opacity-50"
+>
+  Add {totalQuantity || 0}{" "}
+  {Number(totalQuantity) === 1 ? "Plant" : "Plants"} to Cart
+</button>
 
-                      console.log("Cart item:", cartItem);
-
-                      // Connect your POST /carts API here.
-                    }}
-                    className="w-full rounded-xl bg-green-700 px-5 py-3.5 font-semibold text-white transition hover:bg-green-800 disabled:cursor-not-allowed disabled:opacity-50"
-                  >
-                    Add {totalQuantity || 0}{" "}
-                    {Number(totalQuantity) === 1 ? "Plant" : "Plants"} to Cart
-                  </button>
 
                 </div>
               </DialogPanel>
