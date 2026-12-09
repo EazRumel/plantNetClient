@@ -4,6 +4,7 @@ import { Dialog, DialogPanel, DialogTitle, Transition, TransitionChild } from "@
 import { Minus, Plus } from "lucide-react";
 import userAxiosSecure from "../hooks/userAxiosSecure";
 import { notyf } from "../api/utils";
+import { useNavigate } from "react-router-dom";
 
 const SetAddToCart = ({
   isOpen,
@@ -13,7 +14,7 @@ const SetAddToCart = ({
 }) => {
   const { user } = useAuth();
   const axiosSecure = userAxiosSecure();
-
+  const navigate = useNavigate();
 
   const {
     name,
@@ -103,12 +104,14 @@ const handleAddToCart = async () => {
   try {
     const result = await axiosSecure.post("/carts", cartItem);
 
-    if (result.data.acknowledged === true) {
+    console.log(result.data)
+
+    if (result.data.acknowledged == true) {
       notyf.success("Plant added to cart successfully!");
 
       closeModal();
 
-      navigate("/cart");
+      // navigate("/cart");
     }
   } catch (error) {
     console.log("Status:", error.response?.status);
@@ -162,7 +165,6 @@ const handleAddToCart = async () => {
                       <DialogTitle className="text-2xl font-bold">
                         Add to Your Cart
                       </DialogTitle>
-
                       <p className="mt-2 text-sm text-green-50">
                         Choose how many plants you'd like.
                       </p>
@@ -189,7 +191,6 @@ const handleAddToCart = async () => {
                       alt={name}
                       className="h-20 w-20 rounded-xl object-cover"
                     />
-
                     <div className="min-w-0 flex-1">
                       <h3 className="font-bold text-gray-900">
                         {name}
@@ -258,7 +259,6 @@ const handleAddToCart = async () => {
                         aria-label="Plant quantity"
                         className="w-full min-w-0 bg-transparent text-center text-2xl font-bold text-gray-900 outline-none"
                       />
-
                       {/* Increase button */}
                       <button
                         type="button"
@@ -288,7 +288,6 @@ const handleAddToCart = async () => {
                     >
                       Shipping Address
                     </label>
-
                     <input
                       id="address"
                       name="address"
@@ -304,7 +303,6 @@ const handleAddToCart = async () => {
                       className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-gray-800 outline-none transition focus:border-green-600 focus:bg-white focus:ring-4 focus:ring-green-100"
                     />
                   </div>
-
                   {/* Order summary */}
                   <div className="space-y-3 rounded-2xl border border-green-100 bg-gradient-to-r from-green-50 to-emerald-50 p-4">
                     <div className="flex items-center justify-between text-sm text-gray-600">
@@ -313,19 +311,15 @@ const handleAddToCart = async () => {
                         ${unitPrice}
                       </span>
                     </div>
-
                     <div className="flex items-center justify-between text-sm text-gray-600">
                       <span>Quantity</span>
                       <span>{totalQuantity || 0}</span>
                     </div>
-
                     <div className="border-t border-dashed border-green-200" />
-
                     <div className="flex items-center justify-between gap-3">
                       <span className="font-semibold text-gray-800">
                         Total Amount
                       </span>
-
                       <span className="text-2xl font-extrabold text-green-800">
                         ${(
                           unitPrice *
@@ -334,7 +328,6 @@ const handleAddToCart = async () => {
                       </span>
                     </div>
                   </div>
-
                   {/* Add to cart action */}
                   
 <button
@@ -346,8 +339,6 @@ const handleAddToCart = async () => {
   Add {totalQuantity || 0}{" "}
   {Number(totalQuantity) === 1 ? "Plant" : "Plants"} to Cart
 </button>
-
-
                 </div>
               </DialogPanel>
             </TransitionChild>
