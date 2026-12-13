@@ -111,7 +111,7 @@ const handleAddToCart = async () => {
 
       closeModal();
 
-      // navigate("/cart");
+      navigate("/cart");
     }
   } catch (error) {
     console.log("Status:", error.response?.status);

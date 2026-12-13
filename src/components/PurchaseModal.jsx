@@ -298,7 +298,7 @@ const PurchaseModal = ({ plant, closeModal, isOpen, refetch }) => {
                       </span>
 
                       <span className="text-2xl font-extrabold tracking-tight text-green-800">
-                        ৳{totalPrice}
+                        ${totalPrice}
                       </span>
                     </div>
                   </div>
