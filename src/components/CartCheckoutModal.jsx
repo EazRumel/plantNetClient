@@ -151,11 +151,12 @@ const CartCheckoutModal = ({
                       </p>
                     </div>
 
-                   <Elements stripe={stripePromise}>
-  <CartCheckoutForm
-    closeModal={closeModal}
-    refetch={refetch}
-  />
+                  <Elements stripe={stripePromise}>
+<CartCheckoutForm
+  cart={cart}
+  closeModal={closeModal}
+  refetch={refetch}
+/>
 </Elements>
                   </div>
 

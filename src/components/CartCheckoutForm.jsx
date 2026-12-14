@@ -6,23 +6,21 @@ import {
 } from "@stripe/react-stripe-js";
 import { useNavigate } from "react-router-dom";
 
+import useAuth from "../hooks/useAuth";
 import userAxiosSecure from "../hooks/userAxiosSecure";
 import { notyf } from "../api/utils";
 
-
-const CartCheckoutForm = ({ closeModal, refetch }) => {
+const CartCheckoutForm = ({ cart = [], closeModal, refetch }) => {
   const stripe = useStripe();
   const elements = useElements();
   const axiosSecure = userAxiosSecure();
   const navigate = useNavigate();
+  const { user } = useAuth();
 
   const [clientSecret, setClientSecret] = useState("");
   const [loading, setLoading] = useState(true);
   const [paying, setPaying] = useState(false);
 
-  console.log(clientSecret);
-
-  // Ask the server to create a PaymentIntent for the logged-in user's cart.
   useEffect(() => {
     const createPaymentIntent = async () => {
       try {
@@ -30,10 +28,8 @@ const CartCheckoutForm = ({ closeModal, refetch }) => {
           "/create-cart-payment-intent"
         );
         setClientSecret(data.clientSecret);
-        console.log("Your data is: ",data);
-
       } catch (error) {
-        console.error(error);
+        console.error("Payment intent error:", error);
         notyf.error(
           error.response?.data?.message || "Could not start checkout."
         );
@@ -45,14 +41,19 @@ const CartCheckoutForm = ({ closeModal, refetch }) => {
     createPaymentIntent();
   }, []);
 
-
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    if (!stripe || !elements || !clientSecret) return;
+    if (!stripe || !elements || !clientSecret || cart.length === 0) {
+      return;
+    }
 
     const card = elements.getElement(CardElement);
-    if (!card) return;
+
+    if (!card) {
+      notyf.error("Enter your card details.");
+      return;
+    }
 
     setPaying(true);
 
@@ -62,6 +63,10 @@ const CartCheckoutForm = ({ closeModal, refetch }) => {
         {
           payment_method: {
             card,
+            billing_details: {
+              name: user?.displayName,
+              email: user?.email,
+            },
           },
         }
       );
@@ -71,15 +76,48 @@ const CartCheckoutForm = ({ closeModal, refetch }) => {
         return;
       }
 
-      if (paymentIntent?.status === "succeeded") {
-        notyf.success("Payment completed.");
-        await refetch();
-        closeModal();
-        navigate("/dashboard/myOrder");
+      if (paymentIntent?.status !== "succeeded") {
+        notyf.error("Payment was not completed.");
+        return;
       }
+
+      // Save one order and update stock for each cart item.
+      for (const item of cart) {
+        const quantity = Number(item.quantity) || 1;
+
+        await axiosSecure.post("/order", {
+          customer: {
+            name: user?.displayName,
+            email: user?.email,
+            image: user?.photoURL,
+          },
+          plantId: item.cartId,
+          quantity,
+          price: Number(item.price) * quantity,
+          seller: item.seller?.email || item.seller,
+          address: "",
+          status: "Pending",
+          transactionId: paymentIntent.id,
+        });
+
+        await axiosSecure.patch(`/plants/quantity/${item.cartId}`, {
+          updateQuantity: quantity,
+          status: "decrease",
+        });
+      }
+
+      await axiosSecure.delete("/carts");
+      await refetch();
+
+      notyf.success("Order completed.");
+      closeModal();
+      navigate("/dashboard/myOrder");
     } catch (error) {
-      console.error(error);
-      notyf.error("Could not complete payment.");
+      console.error("Cart order error:", error);
+      notyf.error(
+        error.response?.data?.message ||
+          "Payment succeeded, but order processing failed. Please contact the store before trying to pay again."
+      );
     } finally {
       setPaying(false);
     }
