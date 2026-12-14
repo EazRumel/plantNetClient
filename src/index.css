@@ -22,3 +22,19 @@
 @plugin "daisyui" {
   themes: light --default, dark;
 }
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #fffefa;
+  color: #243b2d;
+  font-family: "DM Sans", "Roboto", sans-serif;
+}
+
+::selection {
+  background: #dce8d2;
+  color: #243b2d;
+}

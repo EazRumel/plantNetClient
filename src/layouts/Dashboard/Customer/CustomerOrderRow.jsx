@@ -2,6 +2,7 @@ import { BookmarkX } from "lucide-react";
 import userAxiosSecure from "../../../hooks/userAxiosSecure";
 import Swal from "sweetalert2";
 import { Notyf } from "notyf";
+// import { notyf } from "../../../api/utils";
 
 const CustomerOrderRow = ({ orderData, refetch }) => {
   const {
@@ -153,8 +154,11 @@ const CustomerOrderRow = ({ orderData, refetch }) => {
       {/* Action */}
       <td>
         <button
+          disabled={status === "Delivered"}
           onClick={handleDelete}
-          className="btn btn-sm btn-ghost text-red-500 hover:bg-red-50"
+          className="btn btn-sm btn-ghost text-red-500 hover:bg-red-50
+           disabled:bg-gray-300 disabled:text-gray-500
+             disabled:cursor-not-allowed disabled:opacity-70"
         >
           <BookmarkX size={18} />
         </button>

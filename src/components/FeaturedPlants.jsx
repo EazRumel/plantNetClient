@@ -10,7 +10,7 @@ const FeaturedPlants = () => {
   );
 
   return (
-    <section className="mx-auto my-20 max-w-7xl px-5 sm:px-8 lg:px-10">
+    <section id="featured-plants" className="mx-auto my-20 max-w-7xl scroll-mt-24 px-5 sm:my-28 sm:px-8 lg:px-10">
       {/* Section Heading */}
       <div className="mb-12 text-center">
         <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-green-100 bg-green-50 px-4 py-2">

@@ -21,7 +21,7 @@ createRoot(document.getElementById("root")).render(
     <ThemeProvider>
       <AuthProvider>
         <QueryClientProvider client={queryClient}>
-          <div className="max-w-screen-xl mx-auto">
+          <div className="min-h-screen">
             <RouterProvider router={router} />
           </div>
         </QueryClientProvider>

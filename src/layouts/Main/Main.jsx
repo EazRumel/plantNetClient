@@ -19,7 +19,7 @@ const Main = () => {
   
 
   return (
-    <div className="max-w-7xl mx-auto">
+    <div className="min-h-screen">
 
       <div className="">
         {hideHeaderFooter || <NavHomeBar ></NavHomeBar>  }
