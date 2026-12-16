@@ -4,6 +4,7 @@ import Carousel from "../components/Carousel";
 import NavHomeBar from "../shared/NavHomeBar";
 import Review from "./Review";
 import FeaturedPlants from "../components/FeaturedPlants";
+import AboutPreview from "./AboutPreview";
 
 
 const Home = () => {
@@ -14,6 +15,7 @@ const Home = () => {
       </div> */}
       <Carousel></Carousel>
       <FeaturedPlants></FeaturedPlants>
+      <AboutPreview></AboutPreview>
     <Review></Review>
 {/* <Footerrr></Footerrr> */}
    

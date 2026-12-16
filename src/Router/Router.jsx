@@ -27,6 +27,7 @@ import AdminStats from "../layouts/Dashboard/Admin/AdminStats";
 import Stats from "../layouts/Dashboard/Common/Stats";
 import UpdatePlant from "../layouts/Dashboard/Seller/UpdatePlant";
 import Review from "../Home/Review";
+import About from "../pages/About";
 
 
 
@@ -56,6 +57,10 @@ export const router = createBrowserRouter([
   {
     path:"/featuredPlants",
     element:<FeaturedPlants></FeaturedPlants>
+  },
+  {
+    path:"/about",
+    element:<About></About>
   },
   {
     path:"/plants",
