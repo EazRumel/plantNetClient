@@ -4,20 +4,20 @@ import { Link } from "react-router-dom";
 import heroPlant from "../assets/img/slide1.jpg";
 
 const Carousel = () => (
-  <section className="relative overflow-hidden bg-[#fafaf7]">
+  <section className="relative overflow-hidden bg-white">
     <div className="pointer-events-none absolute right-0 top-0 h-[450px] w-[450px] rounded-full bg-[#e9eee3]/50 blur-3xl" />
 
     <div className="mx-auto grid min-h-[650px] max-w-7xl items-center gap-8 px-6 pb-16 pt-32 sm:px-10 lg:min-h-[720px] lg:grid-cols-[0.9fr_1.1fr] lg:gap-4 lg:px-14 lg:pb-20 lg:pt-28">
 
       <div className="relative z-10 max-w-xl py-8 lg:py-0">
-        <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#e1e6dc] bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#57714d]">
+        <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#e1e6dc] bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#57714d">
           <Sparkles size={14} /> A little more green, every day
         </div>
 
      <h1 className="text-5xl font-bold leading-[1.08] tracking-tight text-[#263D2D] sm:text-6xl lg:text-[5rem]">
   Bring nature
   <br />
-  into your <span className="text-[#527A50]">home.</span>
+  into your <span className="text-green-700">Home.</span>
 </h1>
 
         <p className="mt-7 max-w-md text-base leading-7 text-[#667264] sm:text-lg sm:leading-8">
@@ -27,7 +27,7 @@ const Carousel = () => (
         <div className="mt-9 flex flex-wrap items-center gap-4">
           <Link
             to="/plants"
-            className="group inline-flex items-center gap-3 rounded-full bg-[#294434] px-7 py-4 text-sm font-semibold text-white shadow-lg shadow-[#294434]/15 transition hover:-translate-y-0.5 hover:bg-[#3e5d48]"
+            className="group inline-flex items-center gap-3 rounded-full bg-green-700 px-7 py-4 text-sm font-semibold text-white shadow-lg shadow-[#294434]/15 transition hover:-translate-y-0.5 hover:bg-green-600"
           >
             Shop the collection
             <ArrowRight size={17} className="transition group-hover:translate-x-1" />
@@ -35,19 +35,19 @@ const Carousel = () => (
 
           <a
             href="#featured-plants"
-            className="inline-flex items-center gap-2 px-3 py-3 text-sm font-semibold text-[#52644e] hover:text-[#243b2d]"
+            className="inline-flex items-center gap-2 px-3 py-3 text-sm font-semibold text-green-600 hover:text-green-700"
           >
             Discover more <ArrowDown size={15} />
           </a>
         </div>
 
         <div className="mt-12 flex items-center gap-3 text-sm text-[#65735f]">
-          <span className="flex -space-x-2 text-[#51714c]">
+          <span className="flex -space-x-2 text-green-700">
             <Leaf size={30} fill="currentColor" />
             <Leaf className="-ml-2 mt-2" size={22} fill="currentColor" />
           </span>
           <span>
-            <strong className="font-semibold text-[#344b38]">A happier home</strong>
+            <strong className="font-semibold text-green-800">A happier home</strong>
             <br />starts with something living.
           </span>
         </div>

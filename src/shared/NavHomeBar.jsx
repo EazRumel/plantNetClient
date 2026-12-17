@@ -1,4 +1,3 @@
-
 import { useState, useEffect, useRef } from "react";
 
 import {
@@ -29,7 +28,6 @@ const NavHomeBar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
 
   const profileRef = useRef(null);
 
@@ -75,23 +73,6 @@ const NavHomeBar = () => {
     };
   }, []);
 
-  // Navbar scroll effect
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-
-    handleScroll();
-
-    window.addEventListener("scroll", handleScroll, {
-      passive: true,
-    });
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
-
   // Logout
   const handleLogOut = async () => {
     try {
@@ -126,33 +107,20 @@ const NavHomeBar = () => {
     }`;
 
   return (
-    <header
-      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
-        scrolled
-          ? "bg-white shadow-sm"
-          : "bg-[#f4f5eb]"
-      }`}
-    >
+    <header className="w-full bg-white">
       <nav className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-
-        <div
-          className={`flex items-center justify-between transition-all duration-300 ${
-            scrolled ? "h-[68px]" : "h-[88px]"
-          }`}
-        >
+        <div className="flex h-[88px] items-center justify-between">
           {/* Logo */}
           <Link to="/" className="flex shrink-0 items-center">
             <img
               src={logo}
               alt="Tree Planet"
-              className={`object-contain transition-all duration-300 ${
-                scrolled ? "w-14" : "w-16"
-              }`}
+              className="w-16 object-contain"
             />
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8 lg:gap-10">
+          <div className="hidden items-center gap-8 md:flex lg:gap-10">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
@@ -166,7 +134,6 @@ const NavHomeBar = () => {
 
           {/* Right Actions */}
           <div className="flex items-center gap-3">
-
             <ThemeToggle />
 
             {/* Cart */}
@@ -189,10 +156,7 @@ const NavHomeBar = () => {
             </Link>
 
             {/* Profile Dropdown */}
-            <div
-              className="relative hidden sm:block"
-              ref={profileRef}
-            >
+            <div className="relative hidden sm:block" ref={profileRef}>
               <button
                 type="button"
                 onClick={() => setProfileOpen((prev) => !prev)}
@@ -222,8 +186,7 @@ const NavHomeBar = () => {
 
               {/* Profile Menu */}
               {profileOpen && (
-                <div className="absolute right-0 top-full mt-3 w-72 overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-xl animate-in fade-in slide-in-from-top-2 duration-200">
-
+          <div className="absolute right-0 top-full z-50 mt-3 w-72 overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-xl animate-in fade-in slide-in-from-top-2 duration-200">
                   <div className="border-b border-gray-100 bg-green-50/70 px-5 py-4">
                     <div className="flex items-center gap-3">
                       {user?.photoURL ? (
@@ -303,11 +266,7 @@ const NavHomeBar = () => {
               aria-expanded={mobileMenuOpen}
               className="flex h-10 w-10 items-center justify-center rounded-full text-gray-700 transition-colors hover:bg-green-50 hover:text-green-700 md:hidden"
             >
-              {mobileMenuOpen ? (
-                <X size={22} />
-              ) : (
-                <Menu size={22} />
-              )}
+              {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
           </div>
         </div>
@@ -316,7 +275,6 @@ const NavHomeBar = () => {
         {mobileMenuOpen && (
           <div className="border-t border-gray-200/70 py-4 md:hidden">
             <div className="flex flex-col gap-1">
-
               {navLinks.map((link) => (
                 <Link
                   key={link.path}

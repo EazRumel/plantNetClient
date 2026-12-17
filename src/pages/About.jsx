@@ -11,7 +11,7 @@ import { Link } from "react-router-dom";
 
 const About = () => {
   return (
-    <div className="bg-[#f8faf6] text-gray-800">
+    <div className=" text-gray-800">
 
       {/* Hero Section */}
       <section className="px-6 py-20 md:py-28">
