@@ -24,10 +24,10 @@ const CustomerMenu = () => {
     try {
       const result = await axiosSecure.patch(`/users/${user?.email}`);
 
-      console.log(result.data);
+      //console.log(result.data);
       notyf.success("Applied to become a seller");
     } catch (error) {
-      console.log(error);
+      //console.log(error);
       notyf.error(error?.response?.data || "Something went wrong");
     } finally {
       setIsOpen(false);

@@ -6,7 +6,7 @@ import Swal from 'sweetalert2';
 
 const PrivateRoute = ({children}) => {
   const location = useLocation();
-  console.log(location)
+  //console.log(location)
   const {user,loading} = useAuth();
 
    if(loading){

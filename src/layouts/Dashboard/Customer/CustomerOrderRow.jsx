@@ -91,8 +91,8 @@ const CustomerOrderRow = ({ orderData, refetch }) => {
           status: "increase",
         });
 
-        console.log(res);
-        console.log(response.data);
+        //console.log(res);
+        //console.log(response.data);
 
         if (
           response.data.deletedCount > 0 &&
@@ -103,9 +103,9 @@ const CustomerOrderRow = ({ orderData, refetch }) => {
         }
       }
     } catch (error) {
-      console.log(error);
+      //console.log(error);
       notyf.error(error.response?.data || "Something went wrong");
-      console.log(error.message);
+      //console.log(error.message);
     }
   };
 

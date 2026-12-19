@@ -24,7 +24,7 @@ const SetAddToCart = ({
     image,
     _id,
   } = plant;
-  console.log("Plant is: ",plant);
+  //console.log("Plant is: ",plant);
 
   const [totalQuantity, setTotalQuantity] = useState(1);
   const [purchaseInfo, setPurchaseInfo] = useState({
@@ -104,7 +104,7 @@ const handleAddToCart = async () => {
   try {
     const result = await axiosSecure.post("/carts", cartItem);
 
-    console.log(result.data)
+    //console.log(result.data)
 
     if (result.data.acknowledged == true) {
       notyf.success("Plant added to cart successfully!");
@@ -114,8 +114,8 @@ const handleAddToCart = async () => {
       navigate("/cart");
     }
   } catch (error) {
-    console.log("Status:", error.response?.status);
-    console.log("Server message:", error.response?.data);
+    //console.log("Status:", error.response?.status);
+    //console.log("Server message:", error.response?.data);
 
     notyf.error("Failed to add plant to cart!");
   }

@@ -20,7 +20,7 @@ const MyOrders = () => {
     },
   });
 
-  console.log(order);
+  //console.log(order);
 
   return (
     <div className="w-full px-6 py-8">

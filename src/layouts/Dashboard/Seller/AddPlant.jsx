@@ -91,14 +91,14 @@ const AddPlant = () => {
     try{
 
       const res = await axiosSecure.post("/plants",plantData)
-      console.log(res.data);
+      //console.log(res.data);
       notyf.success(`${plantData.name} added`)
       navigate("/dashboard/myInventory")
 
 
     }
     catch(error){
-       console.log(error.message)
+       //console.log(error.message)
        notyf.error("Could not add plant")
 
     }

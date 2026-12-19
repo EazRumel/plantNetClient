@@ -26,7 +26,7 @@ const AdminStats = () => {
       return data;
     }
   })
-  console.log("Stat-Data is: ",statData);
+  //console.log("Stat-Data is: ",statData);
   const {totalUser,totalOrder,totalRevenue,totalPlants} = statData || {};
 
   const {data:categoryStats=[]} = useQuery({
@@ -39,7 +39,7 @@ const AdminStats = () => {
 
 
 
-  // console.log("Order-stats: ",categoryStats);
+  // //console.log("Order-stats: ",categoryStats);
 
 
  

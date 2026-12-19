@@ -3,6 +3,7 @@ import { createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut,onA
 import { createContext, useEffect, useState } from "react";
 import { auth } from "../firebase/firebaseInit";
 import useAxiosPublic from "../hooks/useAxiosPublic";
+import { setAccessToken } from "../api/tokenStore";
 
 
 
@@ -31,6 +32,8 @@ const AuthProvider = ({children}) => {
    return signInWithEmailAndPassword(auth,email,password);
  }
 
+
+
  const updateUser =(name,photo) =>{
   return updateProfile(auth.currentUser,{
      displayName:name,
@@ -43,59 +46,92 @@ const AuthProvider = ({children}) => {
   return signOut(auth);
  }
 
- useEffect(()=>{
-   const unsubscribe = onAuthStateChanged(auth,currentUser=>{
-    // console.log(currentUser);
-    setUser(currentUser)
+//  useEffect(()=>{
+//    const unsubscribe = onAuthStateChanged(auth,currentUser=>{
+//   console.log(currentUser);
+//     setUser(currentUser)
 
 
-     if(currentUser?.email){
-       const user = {email : currentUser.email}
-         axiosPublic.post("/jwt",user,{withCredentials:true})
-         .then(res=>{
+//      if(currentUser?.email){
+//        const user = {email : currentUser.email}
+//          axiosPublic.post("/jwt",user,{withCredentials:true})
+//          .then(res=>{
+//           {
+ //  console.log("from logIn",res.data)
+//           setLoading(false)
+//           }
+//          })
+//          .catch(err => {
 
-          {
+  // console.log(err);
 
-          // console.log("from logIn",res.data)
-          setLoading(false)
+//   })
 
-          }
+//   .finally(() => {
 
-          
+//     setLoading(false);
 
-         })
-         .catch(err => {
-
-    console.log(err);
-
-  })
-
-  .finally(() => {
-
-    setLoading(false);
-
-  });
-     }
-     else{
-           axiosPublic.post("/logOutJwt",{},     
-            {withCredentials:true})
-           .then(res=>{
-            {
-              // console.log("from logOut",res.data)
-              setLoading(false);
-            }
-           })
-     }
-    setLoading(false);
-   })
+//   });
+//      }
+//      else{
+//            axiosPublic.post("/logOutJwt",{},     
+//             {withCredentials:true})
+//            .then(res=>{
+//             {
+      // console.log("from logOut",res.data)
+//               setLoading(false);
+//             }
+//            })
+//      }
+//     setLoading(false);
+//    })
 
 
-    return () =>{
-      return unsubscribe();
+//     return () =>{
+//       return unsubscribe();
+//     }
+
+//  },[])
+
+// useEffect(() => {
+//   const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
+//     try {
+//       if (currentUser?.email) {
+//         await axiosPublic.post("/jwt", { email: currentUser.email }, { withCredentials: true });
+//       } else {
+//         await axiosPublic.post("/logOutJwt", {}, { withCredentials: true });
+//       }
+//     } catch (err) {
+//       console.error(err);
+//     } finally {
+//       setUser(currentUser);
+//       setLoading(false);
+//     }
+//   });
+
+//   return () => unsubscribe();
+// }, []);
+
+
+useEffect(() => {
+  const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
+    try {
+      if (currentUser?.email) {
+        const res = await axiosPublic.post("/jwt", { email: currentUser.email });
+        setAccessToken(res.data.token);
+      } else {
+        setAccessToken(null);
+      }
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setUser(currentUser);
+      setLoading(false);
     }
+  });
 
- },[])
-
+  return () => unsubscribe();
+}, []);
   const authInfo = {
     loading,
     user,

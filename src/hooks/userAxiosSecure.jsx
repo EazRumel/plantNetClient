@@ -2,38 +2,40 @@ import axios from "axios";
 import { useEffect } from "react";
 import useAuth from "./useAuth";
 import { useNavigate } from "react-router-dom";
+import { getAccessToken } from "../api/tokenStore";
 
 
 const axiosSecure = axios.create({
+  baseURL: "https://project-plant-server.vercel.app",
+});
 
-  baseURL:"http://localhost:3000",
-  withCredentials:true
-}
-)
-// http://localhost:3000
+// attaches the token to every request
+axiosSecure.interceptors.request.use((config) => {
+  const token = getAccessToken();
+  if (token) config.headers.authorization = `Bearer ${token}`;
+  return config;
+});
+
 const userAxiosSecure = () => {
-  const {logOut} = useAuth();
+  const { logOut } = useAuth();
   const navigate = useNavigate();
 
-  useEffect(()=>{
-    axiosSecure.interceptors.response.use(response=>{
-      return response;
-    },(error)=>{
-
-       if(error.status === 401 || error.status === 403){
-        logOut()
-        .then(response=>{
-          console.log("logged out the user for his crime")
-           navigate("/login")
-        })
-       
-        
+  useEffect(() => {
+    const id = axiosSecure.interceptors.response.use(
+      (res) => res,
+      async (error) => {
+        const status = error.response?.status;
+        if (status === 401 || status === 403) {
+          await logOut();
+          navigate("/login");
+        }
+        return Promise.reject(error);
       }
-      
-      return Promise.reject(error);
-    })
-  },[])
-  return axiosSecure
+    );
+    return () => axiosSecure.interceptors.response.eject(id);
+  }, [logOut, navigate]);
+
+  return axiosSecure;
 };
 
 export default userAxiosSecure;

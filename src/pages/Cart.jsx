@@ -8,17 +8,11 @@ import {
   ShoppingBasket,
   Sprout,
 } from "lucide-react";
-import { Elements } from "@stripe/react-stripe-js";
-import { loadStripe } from "@stripe/stripe-js";
 
 import useCart from "../hooks/useCart";
 import userAxiosSecure from "../hooks/userAxiosSecure";
 import { notyf } from "../api/utils";
-import CheckoutForm from "../components/CheckOutForm";
 import CartCheckoutModal from "../components/CartCheckoutModal";
-
-
-const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLIC);
 
 const Cart = () => {
   const [cart, refetch] = useCart();
@@ -262,39 +256,14 @@ const Cart = () => {
         )}
       </div>
 
-      {showCheckout && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="checkout-title"
-        >
-          <div className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl">
-            <div className="mb-5 flex items-center justify-between">
-              <h2 id="checkout-title" className="text-xl font-bold">
-                Complete your purchase
-              </h2>
-              <button
-                type="button"
-                onClick={() => setShowCheckout(true)}
-                className="text-gray-500 hover:text-gray-800"
-                aria-label="Close checkout"
-              >
-                ✕
-              </button>
-            </div>
-
-           <CartCheckoutModal
-  isOpen={showCheckout}
-  closeModal={() => setShowCheckout(false)}
-  cart={cart}
-  totalQuantity={totalQuantity}
-  totalPrice={totalPrice}
-  refetch={refetch}
-/>
-          </div>
-        </div>
-      )}
+      <CartCheckoutModal
+        isOpen={showCheckout}
+        closeModal={() => setShowCheckout(false)}
+        cart={cart}
+        totalQuantity={totalQuantity}
+        totalPrice={totalPrice}
+        refetch={refetch}
+      />
     </main>
   );
 };

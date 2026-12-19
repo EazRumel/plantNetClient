@@ -21,7 +21,7 @@ const CheckoutForm = ({purchaseInfo,closeModal,totalQuantity,refetch}) => {
 
  const [clientSecret,setClientSecret] = useState("");
 
- console.log(clientSecret.clientSecret);
+ //console.log(clientSecret.clientSecret);
 
  const getPayment = async()=>{
 
@@ -34,7 +34,7 @@ const CheckoutForm = ({purchaseInfo,closeModal,totalQuantity,refetch}) => {
   )
    setClientSecret(data.clientSecret)
   }catch(error){
-   console.log(error.message)
+   //console.log(error.message)
   }
  }
 
@@ -73,9 +73,9 @@ const CheckoutForm = ({purchaseInfo,closeModal,totalQuantity,refetch}) => {
     });
 
     if (error) {
-      console.log("[error]", error);
+      //console.log("[error]", error);
     } else {
-      console.log("[PaymentMethod]", paymentMethod);
+      //console.log("[PaymentMethod]", paymentMethod);
     }
 
     const {paymentIntent} = await stripe
@@ -91,7 +91,7 @@ const CheckoutForm = ({purchaseInfo,closeModal,totalQuantity,refetch}) => {
   })
 
   // if()
-  console.log(paymentIntent);
+  //console.log(paymentIntent);
   if(paymentIntent.status === "succeeded"){
         try{
               const res = await axiosSecure.post("/order",
@@ -101,14 +101,14 @@ const CheckoutForm = ({purchaseInfo,closeModal,totalQuantity,refetch}) => {
                 );
             
     
-               console.log(res.data);
+               //console.log(res.data);
     
                const response = await axiosSecure.patch(`/plants/quantity/${purchaseInfo?.plantId}`,{
                 updateQuantity:totalQuantity,
                 status:"decrease"
                })
     
-                console.log(response)
+                //console.log(response)
                  notyf.success("Order Completed")
                  refetch();
                  navigate("/dashboard/myOrder");
@@ -116,8 +116,8 @@ const CheckoutForm = ({purchaseInfo,closeModal,totalQuantity,refetch}) => {
     
             }
             catch(error){
-              console.log(error.message)
-              console.log(error)
+              //console.log(error.message)
+              //console.log(error)
               notyf.error("Order failed")
             }
     
