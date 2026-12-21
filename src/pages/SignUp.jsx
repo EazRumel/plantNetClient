@@ -9,6 +9,7 @@ import useAxiosPublic from "../hooks/useAxiosPublic";
 import SocialLogin from "../components/SocialLogin";
 import { imageUpload } from "../api/utils";
 import { LoaderPinwheel, Leaf, ArrowRight, Sprout, ImagePlus } from "lucide-react";
+import imageCompression from "browser-image-compression";
 
 const SignUp = () => {
   const { loading, createUser, updateUser } = useAuth();
@@ -33,13 +34,18 @@ const SignUp = () => {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors ,isSubmitting},
   } = useForm();
 
   const onSubmit = async (data) => {
     try {
       // 1. Upload profile photo
-      const image = data.photo[0];
+      // const image = data.photo[0];
+      const image =await imageCompression (data.photo[0],{
+        maxSizeMB: 0.3,
+       maxWidthOrHeight: 1920,
+       useWebWorker: true,
+      })
       const photoUrl = await imageUpload(image);
 
       // 2. Create Firebase user
@@ -320,7 +326,7 @@ const SignUp = () => {
                 {/* Register button */}
                 <button
                   type="submit"
-                  disabled={loading}
+                  disabled={isSubmitting}
                   className="group relative mt-1 flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl border border-green-600 bg-transparent px-5 py-3.5 text-sm font-bold text-green-700 shadow-sm transition-all duration-300 hover:shadow-lg hover:shadow-green-900/15 disabled:cursor-not-allowed disabled:opacity-70"
                 >
                   <span className="absolute inset-0 origin-top scale-y-0 bg-green-600 transition-transform duration-300 ease-out group-hover:scale-y-100 group-hover:delay-75" />

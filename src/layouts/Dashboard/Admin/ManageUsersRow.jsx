@@ -182,7 +182,7 @@ const handleMakeDelete = (user) =>{
                     </button>
       </td>
 
-    </tr>
+    </tr> 
   );
 };
 
