@@ -20,7 +20,7 @@ server.tool('getGuitars', {}, async ({}) => {
             name: guitar.name,
             description: guitar.description,
             price: guitar.price,
-            image: `https://project-plant-server.vercel.app${guitar.image}`,
+            image: `http://localhost:3000${guitar.image}`,
           })),
         ),
       },

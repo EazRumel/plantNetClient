@@ -2,9 +2,9 @@ import axios from "axios";
 
 
 const axiosPublic = axios.create({
-  baseURL:"https://project-plant-server.vercel.app"
+  baseURL:"http://localhost:3000"
 })
-// https://project-plant-server.vercel.app
+// http://localhost:3000
 const useAxiosPublic = () => {
   return axiosPublic;
 };

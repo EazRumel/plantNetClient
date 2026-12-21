@@ -6,7 +6,7 @@ import { getAccessToken } from "../api/tokenStore";
 
 
 const axiosSecure = axios.create({
-  baseURL: "https://project-plant-server.vercel.app",
+  baseURL: "http://localhost:3000",
 });
 
 // attaches the token to every request

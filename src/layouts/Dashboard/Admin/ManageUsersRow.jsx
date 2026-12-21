@@ -1,8 +1,11 @@
 import React, { useState } from "react";
 import UpdateUserModal from "./UpdateUserModal";
+import Swal from 'sweetalert2';
+
 
 import { Notyf } from "notyf";
 import userAxiosSecure from "../../../hooks/userAxiosSecure";
+import { Trash2 } from "lucide-react";
 
 const ManageUsersRow = ({ user, refetch }) => {
 
@@ -48,6 +51,39 @@ const ManageUsersRow = ({ user, refetch }) => {
     }
   };
 
+
+const handleMakeDelete = (user) =>{ 
+     Swal.fire({
+    title: "Are you sure?",
+    text: "You won't be able to revert this!",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonColor: "#3085d6",
+    cancelButtonColor: "#d33",
+    confirmButtonText: "Yes, delete it!"
+  }).then((result) => {
+    if (result.isConfirmed) {
+      axiosSecure.delete(`/users/${user._id}`)
+     
+      .then(response=>{
+        console.log(response.data)
+        console.log(user)
+
+        refetch()
+        if(response.data.deletedCount > 0){
+         Swal.fire({
+        title: "Deleted!",
+        text: "Your file has been deleted.",
+        icon: "success"
+      });
+      }
+      })  
+      .catch(error=>{
+        console.log(error.message)
+      })
+    }
+  })
+  }
 
   return (
     <tr className="hover:bg-gray-50 transition-colors">
@@ -130,6 +166,20 @@ const ManageUsersRow = ({ user, refetch }) => {
           setIsOpen={setIsOpen}
         />
 
+      </td>
+
+      {/* Delete User */}
+
+        <td className="px-3 py-2">
+
+        <button
+                      type="button"
+                      onClick={()=>handleMakeDelete(user)}
+                      className="cursor-pointer inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-red-600 px-3 py-2 text-sm font-semibold text-white shadow-sm shadow-red-600/20 transition hover:bg-red-700 hover:shadow-md focus:outline-none focus:ring-4 focus:ring-red-500/20"
+                    >
+                      <Trash2 size={17} />
+                      Delete User
+                    </button>
       </td>
 
     </tr>

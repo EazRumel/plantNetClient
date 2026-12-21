@@ -17,7 +17,7 @@ const Review = () => {
 
   // Your original fetching logic — unchanged
   useEffect(() => {
-    fetch("https://project-plant-server.vercel.app/reviews")
+    fetch("http://localhost:3000/reviews")
       .then((res) => res.json())
       .then((data) => {
         setReviews(data);

@@ -75,7 +75,7 @@ export const router = createBrowserRouter([
     element:<PrivateRoute>
       <PlantCardDetails></PlantCardDetails>
     </PrivateRoute>,
-    // loader:({params})=>fetch(`https://project-plant-server.vercel.app/plants/${params.id}`)
+    // loader:({params})=>fetch(`http://localhost:3000/plants/${params.id}`)
 
   },
   {
@@ -141,7 +141,7 @@ export const router = createBrowserRouter([
      },{
       path:"updatePlant/:id",
       element:<UpdatePlant></UpdatePlant>,
-      // loader:({})=>fetch(`https://project-plant-server.vercel.app/${params.id}`)
+      // loader:({})=>fetch(`http://localhost:3000/${params.id}`)
      },
      {
       path:"manageOrders",
