@@ -28,6 +28,7 @@ import Stats from "../layouts/Dashboard/Common/Stats";
 import UpdatePlant from "../layouts/Dashboard/Seller/UpdatePlant";
 import Review from "../Home/Review";
 import About from "../pages/About";
+import PaymentHistory from "../layouts/Dashboard/Customer/PaymentHistory";
 
 
 
@@ -114,6 +115,10 @@ export const router = createBrowserRouter([
       {
         path:"myOrder",
         element:<MyOrders></MyOrders>
+      },
+      {
+        path:"customerPayment",
+        element:<PaymentHistory></PaymentHistory>
       },
       // {
       //   path:"becomeSeller",
