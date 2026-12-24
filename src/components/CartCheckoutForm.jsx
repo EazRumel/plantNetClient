@@ -21,6 +21,8 @@ const CartCheckoutForm = ({ cart = [], closeModal, refetch }) => {
   const [loading, setLoading] = useState(true);
   const [paying, setPaying] = useState(false);
 
+  const [paid,setPaid] = useState(false);
+
   useEffect(() => {
     const createPaymentIntent = async () => {
       try {
@@ -44,7 +46,7 @@ const CartCheckoutForm = ({ cart = [], closeModal, refetch }) => {
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    if (!stripe || !elements || !clientSecret || cart.length === 0) {
+    if (paid || !stripe || !elements || !clientSecret || cart.length === 0) {
       return;
     }
 
@@ -80,6 +82,25 @@ const CartCheckoutForm = ({ cart = [], closeModal, refetch }) => {
         notyf.error("Payment was not completed.");
         return;
       }
+
+       setPaid(true);
+
+      //payment history post api
+
+      const paymentData = {
+        email:user?.email,
+        transactionId:paymentIntent?.id,
+        price: cart.reduce(
+          (sum, item) => sum + Number(item.price) * (Number(item.quantity) || 1),
+          0
+        ),
+        date:new Date(),
+        plantIds:cart.map((item)=>item.cartId),
+        status:"Pending"
+      };
+console.log(paymentData);
+
+      await axiosSecure.post("/payments",paymentData)
 
       // Save one order and update stock for each cart item.
       for (const item of cart) {
@@ -166,7 +187,7 @@ const CartCheckoutForm = ({ cart = [], closeModal, refetch }) => {
         <button
           type="button"
           onClick={closeModal}
-          disabled={paying}
+          disabled={!stripe || paid || paying}
           className="rounded-xl bg-red-100 px-5 py-2 font-semibold text-red-700 disabled:opacity-50"
         >
           Cancel

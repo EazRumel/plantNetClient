@@ -1,4 +1,4 @@
-import { NotebookPen, Store } from "lucide-react";
+import { NotebookPen, Store, CircleDollarSign } from "lucide-react";
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
 import BecomeASeller from "./BecomeASeller";
@@ -48,6 +48,14 @@ const CustomerMenu = () => {
       <NavLink to="myOrder" className={customerLinkClass}>
         <NotebookPen size={21} strokeWidth={2} />
         <span>My Orders</span>
+      </NavLink>
+
+
+   {/* Payment History */}
+
+    <NavLink to="customerPayment" className={customerLinkClass}>
+        <CircleDollarSign size={21} strokeWidth={2}/>
+        <span>Payment History</span>
       </NavLink>
 
       {/* Become a Seller */}
